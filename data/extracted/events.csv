@@ -1,0 +1,6 @@
+venue_slug,title,description,start_date,start_time,end_date,end_time,timezone,price_min,price_max,is_free,external_url,source_url,tags
+james-bar,Danceteria Pirata,,2026-07-23,22:00,,,America/Sao_Paulo,,,false,,https://rolezero.com.br/curitiba/lugar/jamesbarcwb,
+pedrao-bar,Quinta-FERA Batalha de DJs,,2026-07-23,18:00,2026-07-24,01:00,America/Sao_Paulo,0.00,10.00,false,https://cheers.com.br/evento/quinta-fera-batalha-de-djs-34107,https://cheers.com.br/evento/quinta-fera-batalha-de-djs-34107,dancar
+pedrao-bar,Quinta-FERA Inferninho,,2026-07-30,18:00,2026-07-31,01:00,America/Sao_Paulo,0.00,10.00,false,https://cheers.com.br/evento/quinta-fera-inferninho-34108,https://cheers.com.br/evento/quinta-fera-inferninho-34108,dancar
+pedrao-bar,Projeto L Submundo,,2026-08-08,18:00,2026-08-09,02:00,America/Sao_Paulo,15.00,15.00,false,https://cheers.com.br/evento/projeto-l-submundo-34164,https://cheers.com.br/evento/projeto-l-submundo-34164,
+pedrao-bar,Euphoria,"Festa com programação de funk, mega funk e pop.",2026-08-16,15:00,2026-08-16,23:00,America/Sao_Paulo,10.00,10.00,false,https://cheers.com.br/evento/euphoria-34099,https://cheers.com.br/evento/euphoria-34099,dancar

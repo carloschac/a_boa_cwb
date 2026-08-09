@@ -1,0 +1,2 @@
+venue_slug,title,description,start_date,start_time,end_date,end_time,timezone,price_min,price_max,is_free,external_url,source_url,tags
+estacao-aurora,Noite instrumental,Evento fictício,2026-08-20,20:00,2026-08-20,22:00,America/Sao_Paulo,15.00,30.00,false,https://example.com/evento,https://example.com/agenda,musica-ao-vivo|alternativo

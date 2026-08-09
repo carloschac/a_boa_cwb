@@ -1,0 +1,1405 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GlobalRole {
+  USER
+  ADMIN
+}
+
+enum VenueStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  INACTIVE
+  SUSPENDED
+  ARCHIVED
+}
+
+enum VenueBrandStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum EventStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  CANCELLED
+  EXPIRED
+  ARCHIVED
+}
+
+enum VenueClaimStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum VenueMembershipRole {
+  OWNER
+  MANAGER
+  EDITOR
+}
+
+enum VenueMembershipStatus {
+  ACTIVE
+  SUSPENDED
+  REVOKED
+}
+
+enum AgendaSourceType {
+  ADMIN_MANUAL
+  VENUE_MANUAL
+  CSV
+  OFFICIAL_WEBSITE
+  TICKETING
+  SEARCH_DISCOVERY
+  SOCIAL_OFFICIAL_MANUAL_IMPORT
+}
+
+enum SocialPostImportStatus {
+  UPLOADED
+  PROCESSING
+  EXTRACTED
+  PARTIAL
+  READY_FOR_REVIEW
+  DRAFTS_CREATED
+  FAILED
+  DISCARDED
+}
+
+enum SocialSlideType {
+  WEEKLY_SCHEDULE
+  EVENT_DETAIL
+  GENERAL_INFORMATION
+  VENUE_PROMOTION
+  MIXED
+  UNKNOWN
+}
+
+enum SocialMediaStorageProvider {
+  LOCAL
+  CLOUDINARY
+}
+
+enum SocialMediaAssetVariant {
+  ORIGINAL
+  ANALYSIS
+}
+
+enum VenueCandidateStatus {
+  DISCOVERED
+  POSSIBLE_MATCH
+  READY_FOR_REVIEW
+  APPROVED
+  REJECTED
+  DUPLICATE
+}
+
+enum AgendaSourceStatus {
+  ACTIVE
+  PAUSED
+  DISABLED
+}
+
+enum ImportedEventDraftStatus {
+  DRAFT
+  PENDING_REVIEW
+  POSSIBLE_DUPLICATE
+  NEEDS_CORRECTION
+  APPROVED
+  REJECTED
+  PUBLISHED
+  CANCELLED
+}
+
+enum CsvImportStatus {
+  UPLOADED
+  VALIDATED
+  READY
+  IMPORTED
+  FAILED
+  CANCELLED
+}
+
+enum CsvImportRowStatus {
+  VALID
+  INVALID
+  POSSIBLE_DUPLICATE
+  IMPORTED
+  IGNORED
+}
+
+enum ExternalLinkType {
+  OFFICIAL
+  TICKET
+  RESERVATION
+  WHATSAPP
+  MAP
+  OTHER
+}
+
+enum PreferenceOnboardingStatus {
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+enum GroupSessionStatus {
+  OPEN
+  CLOSED
+  ARCHIVED
+}
+
+enum FormDraftType {
+  VENUE_CREATE
+  VENUE_EDIT
+  EVENT_CREATE
+  EVENT_EDIT
+  PARTNER_EVENT_CREATE
+  PARTNER_EVENT_EDIT
+  BRAND_CREATE
+  BRAND_EDIT
+  SOURCE_CREATE
+  SOURCE_EDIT
+}
+
+enum FormDraftStatus {
+  ACTIVE
+  CONSUMED
+  DISCARDED
+}
+
+enum DiscoveryPublicationMode {
+  ALL_AS_DRAFT
+  AUTO_PUBLISH_FULLY_VERIFIED
+}
+
+enum AiVerificationMode {
+  OFF
+  MANUAL
+  VERIFY_NON_FULLY_VERIFIED
+  REQUIRED_FOR_AUTO_PUBLISH
+}
+
+enum SourceTrustLevel {
+  OFFICIAL_VENUE
+  OFFICIAL_ORGANIZER
+  AUTHORIZED_TICKETING
+  KNOWN_TICKETING
+  SOCIAL_OFFICIAL
+  AGGREGATOR
+  SEARCH_RESULT
+}
+
+enum CrawlFrequency {
+  MANUAL
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum CrawlRunStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  PARTIAL
+  FAILED
+  CANCELLED
+}
+
+enum DiscoveredUrlStatus {
+  DISCOVERED
+  FETCHED
+  SKIPPED
+  BLOCKED
+  FAILED
+}
+
+enum EventCandidateStatus {
+  DISCOVERED
+  FETCHED
+  EXTRACTED
+  SECOND_CHECK_PENDING
+  VERIFIED
+  INCOMPLETE
+  CONFLICTED
+  READY_FOR_REVIEW
+  DRAFT_CREATED
+  AUTO_PUBLISHED
+  DUPLICATE
+  REJECTED
+  STALE
+  ERROR
+}
+
+enum ExtractedFieldStatus {
+  CONFIRMED
+  INFERRED
+  AMBIGUOUS
+  CONFLICTED
+  NOT_FOUND
+}
+
+enum SecondCheckStatus {
+  NOT_STARTED
+  PENDING
+  MATCHED
+  DIVERGED
+  UNAVAILABLE
+}
+
+enum VerificationRunStatus {
+  PENDING
+  RUNNING
+  PASSED
+  FAILED
+  CONFLICTED
+  UNAVAILABLE
+}
+
+enum VerificationProvider {
+  ANTHROPIC
+  MOCK
+}
+
+enum MediaCandidateType {
+  EVENT_COVER
+  VENUE_LOGO
+}
+
+enum MediaCandidateStatus {
+  DISCOVERED
+  VALIDATED
+  NEEDS_REVIEW
+  APPROVED
+  REJECTED
+  UNAVAILABLE
+}
+
+enum MediaRightsStatus {
+  RIGHTS_UNVERIFIED
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id            String     @id @default(cuid())
+  name          String?
+  email         String?    @unique
+  emailVerified DateTime?
+  image         String?
+  globalRole    GlobalRole @default(USER)
+  lastSeenAt    DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  accounts            Account[]
+  sessions            Session[]
+  createdSources      AgendaSource[]         @relation("AgendaSourceCreator")
+  submittedDrafts     ImportedEventDraft[]   @relation("DraftSubmitter")
+  reviewedDrafts      ImportedEventDraft[]   @relation("DraftReviewer")
+  createdEvents       Event[]                @relation("EventCreator")
+  approvedEvents      Event[]                @relation("EventApprover")
+  claims              VenueClaim[]           @relation("Claimant")
+  reviewedClaims      VenueClaim[]           @relation("ClaimReviewer")
+  venueMemberships    VenueMembership[]
+  auditLogs           AuditLog[]
+  externalClicks      ExternalClick[]
+  draftHistory        DraftReviewHistory[]
+  csvImports          CsvImport[]
+  preferenceProfile   UserPreferenceProfile?
+  favoriteVenues      FavoriteVenue[]
+  hostedGroupSessions GroupSession[]         @relation("GroupSessionHost")
+  groupParticipations GroupParticipant[]
+  formDrafts          FormDraft[]
+  socialPostImports   SocialPostImport[]
+}
+
+model FormDraft {
+  id             String          @id @default(cuid())
+  userId         String
+  formType       FormDraftType
+  targetEntityId String?
+  payload        Json
+  status         FormDraftStatus @default(ACTIVE)
+  version        Int             @default(1)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  expiresAt      DateTime
+  consumedAt     DateTime?
+  discardedAt    DateTime?
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, formType, status, updatedAt])
+  @@index([targetEntityId, status])
+  @@index([expiresAt, status])
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model City {
+  id            String         @id @default(cuid())
+  name          String
+  stateCode     String
+  countryCode   String         @default("BR")
+  slug          String         @unique
+  timezone      String         @default("America/Sao_Paulo")
+  active        Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  neighborhoods Neighborhood[]
+  venues        Venue[]
+}
+
+model Neighborhood {
+  id          String                      @id @default(cuid())
+  cityId      String
+  name        String
+  slug        String
+  active      Boolean                     @default(true)
+  createdAt   DateTime                    @default(now())
+  updatedAt   DateTime                    @updatedAt
+  city        City                        @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  venues      Venue[]
+  preferredBy UserPreferredNeighborhood[]
+
+  @@unique([cityId, slug])
+  @@index([cityId, active])
+}
+
+model Category {
+  id          String                  @id @default(cuid())
+  name        String
+  slug        String                  @unique
+  active      Boolean                 @default(true)
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  venues      Venue[]
+  preferredBy UserPreferredCategory[]
+}
+
+model Tag {
+  id          String             @id @default(cuid())
+  name        String
+  slug        String             @unique
+  category    String
+  active      Boolean            @default(true)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  venues      VenueTag[]
+  events      EventTag[]
+  preferredBy UserPreferredTag[]
+}
+
+model VenueBrand {
+  id          String           @id @default(cuid())
+  name        String
+  slug        String           @unique
+  description String?
+  websiteUrl  String?
+  status      VenueBrandStatus @default(ACTIVE)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  venues      Venue[]
+
+  @@index([status, name])
+}
+
+model Venue {
+  id             String      @id @default(cuid())
+  cityId         String
+  neighborhoodId String
+  categoryId     String?
+  brandId        String?
+  name           String
+  branchName     String?
+  slug           String      @unique
+  description    String?
+  addressLine    String
+  postalCode     String?
+  externalUrl    String?
+  latitude       Decimal?    @db.Decimal(9, 6)
+  longitude      Decimal?    @db.Decimal(9, 6)
+  priceLevel     Int?
+  status         VenueStatus @default(DRAFT)
+  publishedAt    DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  city                    City                 @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  neighborhood            Neighborhood         @relation(fields: [neighborhoodId], references: [id], onDelete: Restrict)
+  category                Category?            @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  brand                   VenueBrand?          @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  tags                    VenueTag[]
+  events                  Event[]
+  claims                  VenueClaim[]
+  memberships             VenueMembership[]
+  agendaSources           AgendaSource[]
+  drafts                  ImportedEventDraft[]
+  externalClicks          ExternalClick[]
+  favoritedBy             FavoriteVenue[]
+  groupOptions            GroupOption[]
+  sourceProfile           VenueSourceProfile?
+  crawlRuns               CrawlRun[]
+  discoveredUrls          DiscoveredUrl[]
+  eventCandidates         EventCandidate[]
+  mediaCandidates         MediaCandidate[]
+  socialPostImports       SocialPostImport[]
+  possibleVenueCandidates VenueCandidate[]     @relation("VenueCandidatePossibleMatch")
+
+  @@index([cityId, status])
+  @@index([neighborhoodId, status])
+  @@index([brandId, status])
+}
+
+model VenueTag {
+  venueId String
+  tagId   String
+  weight  Int    @default(1)
+  venue   Venue  @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  tag     Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([venueId, tagId])
+}
+
+model Event {
+  id                 String      @id @default(cuid())
+  venueId            String
+  title              String
+  normalizedTitle    String
+  slug               String      @unique
+  description        String?
+  startAt            DateTime
+  endAt              DateTime?
+  lastEntryAt        DateTime?
+  hasOpenBar         Boolean     @default(false)
+  openBarDescription String?
+  openBarStartAt     DateTime?
+  openBarEndAt       DateTime?
+  timezone           String      @default("America/Sao_Paulo")
+  priceMin           Decimal?    @db.Decimal(10, 2)
+  priceMax           Decimal?    @db.Decimal(10, 2)
+  isFree             Boolean     @default(false)
+  externalUrl        String?
+  status             EventStatus @default(DRAFT)
+  deduplicationKey   String
+  createdById        String?
+  approvedById       String?
+  publishedAt        DateTime?
+  cancelledAt        DateTime?
+  expiredAt          DateTime?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  venue            Venue                @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  createdBy        User?                @relation("EventCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  approvedBy       User?                @relation("EventApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+  tags             EventTag[]
+  sources          EventSource[]
+  linkedDrafts     ImportedEventDraft[] @relation("DuplicateEvent")
+  publishedDraft   ImportedEventDraft?  @relation("PublishedEvent")
+  externalClicks   ExternalClick[]
+  duplicateCsvRows CsvImportRow[]       @relation("CsvDuplicateEvent")
+
+  @@index([venueId, startAt])
+  @@index([status, startAt])
+  @@index([deduplicationKey])
+}
+
+model EventTag {
+  eventId String
+  tagId   String
+  weight  Int    @default(1)
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  tag     Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, tagId])
+}
+
+model VenueClaim {
+  id               String           @id @default(cuid())
+  venueId          String
+  claimantUserId   String
+  evidence         Json
+  relationshipType String
+  justification    String
+  reviewNotes      String?
+  cancelledAt      DateTime?
+  status           VenueClaimStatus @default(PENDING)
+  reviewedById     String?
+  reviewedAt       DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  venue            Venue            @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  claimant         User             @relation("Claimant", fields: [claimantUserId], references: [id], onDelete: Cascade)
+  reviewedBy       User?            @relation("ClaimReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  membership       VenueMembership?
+
+  @@index([venueId, status])
+  @@index([claimantUserId, status])
+}
+
+model VenueMembership {
+  id            String                @id @default(cuid())
+  venueId       String
+  userId        String
+  role          VenueMembershipRole
+  status        VenueMembershipStatus @default(ACTIVE)
+  originClaimId String?               @unique
+  notes         String?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  venue         Venue                 @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  originClaim   VenueClaim?           @relation(fields: [originClaimId], references: [id], onDelete: SetNull)
+
+  @@unique([venueId, userId])
+  @@index([userId, status])
+}
+
+model AgendaSource {
+  id                  String             @id @default(cuid())
+  venueId             String?
+  name                String
+  type                AgendaSourceType
+  status              AgendaSourceStatus @default(ACTIVE)
+  sourceUrl           String?
+  defaultConfidence   Decimal            @default(0.5) @db.Decimal(3, 2)
+  lastVerifiedAt      DateTime?
+  createdById         String
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+  trustLevel          SourceTrustLevel   @default(SEARCH_RESULT)
+  allowAutoPublish    Boolean            @default(false)
+  requiresBrowser     Boolean            @default(false)
+  crawlFrequency      CrawlFrequency     @default(MANUAL)
+  lastSuccessfulRunAt DateTime?
+  lastFailedRunAt     DateTime?
+  consecutiveFailures Int                @default(0)
+  lastContentHash     String?
+  notes               String?
+
+  venue             Venue?                 @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  createdBy         User                   @relation("AgendaSourceCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  drafts            ImportedEventDraft[]
+  eventLinks        EventSource[]
+  csvImport         CsvImport?
+  crawlRuns         CrawlRun[]
+  discoveredUrls    DiscoveredUrl[]
+  candidateSources  EventCandidateSource[]
+  mediaCandidates   MediaCandidate[]
+  socialPostImports SocialPostImport[]
+
+  @@index([venueId, status])
+  @@index([type, status])
+}
+
+model ImportedEventDraft {
+  id                  String                   @id @default(cuid())
+  agendaSourceId      String
+  venueId             String?
+  submittedById       String?
+  title               String
+  normalizedTitle     String
+  description         String?
+  startAt             DateTime?
+  endAt               DateTime?
+  lastEntryAt         DateTime?
+  hasOpenBar          Boolean                  @default(false)
+  openBarDescription  String?
+  openBarStartAt      DateTime?
+  openBarEndAt        DateTime?
+  timezone            String                   @default("America/Sao_Paulo")
+  priceMin            Decimal?                 @db.Decimal(10, 2)
+  priceMax            Decimal?                 @db.Decimal(10, 2)
+  isFree              Boolean?
+  externalUrl         String?
+  sourceUrl           String?
+  confidence          Decimal                  @db.Decimal(3, 2)
+  rawPayload          Json?
+  rawPayloadExpiresAt DateTime?
+  status              ImportedEventDraftStatus @default(DRAFT)
+  deduplicationKey    String?
+  duplicateEventId    String?
+  validationIssues    Json?
+  reviewedById        String?
+  reviewedAt          DateTime?
+  reviewNotes         String?
+  partnerNotes        String?
+  tagData             Json?
+  submittedAt         DateTime?
+  publishedEventId    String?                  @unique
+  createdAt           DateTime                 @default(now())
+  updatedAt           DateTime                 @updatedAt
+
+  agendaSource       AgendaSource         @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+  venue              Venue?               @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  submittedBy        User?                @relation("DraftSubmitter", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy         User?                @relation("DraftReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  duplicateEvent     Event?               @relation("DuplicateEvent", fields: [duplicateEventId], references: [id], onDelete: SetNull)
+  publishedEvent     Event?               @relation("PublishedEvent", fields: [publishedEventId], references: [id], onDelete: SetNull)
+  history            DraftReviewHistory[]
+  csvImportRow       CsvImportRow?
+  duplicateCsvRows   CsvImportRow[]       @relation("CsvDuplicateDraft")
+  discoveryCandidate EventCandidate?
+
+  @@index([agendaSourceId, status])
+  @@index([venueId, status])
+  @@index([deduplicationKey])
+  @@index([rawPayloadExpiresAt])
+}
+
+model CsvImport {
+  id               String          @id @default(cuid())
+  uploadedById     String
+  agendaSourceId   String?         @unique
+  originalFileName String
+  originalContent  Bytes
+  fileHash         String
+  status           CsvImportStatus @default(UPLOADED)
+  totalRows        Int             @default(0)
+  validRows        Int             @default(0)
+  invalidRows      Int             @default(0)
+  duplicateRows    Int             @default(0)
+  selectedRows     Int             @default(0)
+  draftsCreated    Int             @default(0)
+  generalErrors    Json?
+  uploadedAt       DateTime        @default(now())
+  validatedAt      DateTime?
+  confirmedAt      DateTime?
+  cancelledAt      DateTime?
+  fileExpiresAt    DateTime
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  uploadedBy   User           @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  agendaSource AgendaSource?  @relation(fields: [agendaSourceId], references: [id], onDelete: SetNull)
+  rows         CsvImportRow[]
+
+  @@index([uploadedById, createdAt])
+  @@index([status, createdAt])
+  @@index([fileHash])
+  @@index([fileExpiresAt])
+}
+
+model CsvImportRow {
+  id                  String             @id @default(cuid())
+  csvImportId         String
+  rowNumber           Int
+  rawPayload          Json
+  rawPayloadExpiresAt DateTime
+  normalizedPayload   Json?
+  status              CsvImportRowStatus
+  validationErrors    Json?
+  validationWarnings  Json?
+  deduplicationKey    String?
+  duplicateEventId    String?
+  duplicateDraftId    String?
+  selected            Boolean            @default(false)
+  importedDraftId     String?            @unique
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  csvImport      CsvImport           @relation(fields: [csvImportId], references: [id], onDelete: Cascade)
+  duplicateEvent Event?              @relation("CsvDuplicateEvent", fields: [duplicateEventId], references: [id], onDelete: SetNull)
+  duplicateDraft ImportedEventDraft? @relation("CsvDuplicateDraft", fields: [duplicateDraftId], references: [id], onDelete: SetNull)
+  importedDraft  ImportedEventDraft? @relation(fields: [importedDraftId], references: [id], onDelete: SetNull)
+
+  @@unique([csvImportId, rowNumber])
+  @@index([csvImportId, status, selected])
+  @@index([deduplicationKey])
+  @@index([rawPayloadExpiresAt])
+}
+
+model DraftReviewHistory {
+  id          String                    @id @default(cuid())
+  draftId     String
+  actorUserId String?
+  action      String
+  fromStatus  ImportedEventDraftStatus?
+  toStatus    ImportedEventDraftStatus
+  reason      String?
+  fields      Json?
+  createdAt   DateTime                  @default(now())
+  draft       ImportedEventDraft        @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  actor       User?                     @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([draftId, createdAt])
+}
+
+model EventSource {
+  id             String       @id @default(cuid())
+  eventId        String
+  agendaSourceId String
+  sourceUrl      String?
+  confidence     Decimal      @db.Decimal(3, 2)
+  isPrimary      Boolean      @default(false)
+  firstSeenAt    DateTime     @default(now())
+  lastVerifiedAt DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  event          Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  agendaSource   AgendaSource @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+
+  @@unique([eventId, agendaSourceId])
+  @@index([agendaSourceId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String
+  beforeData  Json?
+  afterData   Json?
+  metadata    Json?
+  ipHash      String?
+  createdAt   DateTime @default(now())
+  actor       User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorUserId, createdAt])
+}
+
+model ExternalClick {
+  id          String           @id @default(cuid())
+  eventId     String?
+  venueId     String?
+  userId      String?
+  anonymousId String?
+  linkType    ExternalLinkType @default(OFFICIAL)
+  destination String
+  createdAt   DateTime         @default(now())
+  event       Event?           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  venue       Venue?           @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  user        User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([eventId, createdAt])
+  @@index([venueId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model UserPreferenceProfile {
+  id               String                      @id @default(cuid())
+  userId           String                      @unique
+  onboardingStatus PreferenceOnboardingStatus  @default(IN_PROGRESS)
+  priceLevels      Int[]                       @default([])
+  completedAt      DateTime?
+  skippedAt        DateTime?
+  createdAt        DateTime                    @default(now())
+  updatedAt        DateTime                    @updatedAt
+  user             User                        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categories       UserPreferredCategory[]
+  tags             UserPreferredTag[]
+  neighborhoods    UserPreferredNeighborhood[]
+}
+
+model UserPreferredCategory {
+  profileId  String
+  categoryId String
+  profile    UserPreferenceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  category   Category              @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([profileId, categoryId])
+  @@index([categoryId])
+}
+
+model UserPreferredTag {
+  profileId String
+  tagId     String
+  profile   UserPreferenceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  tag       Tag                   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([profileId, tagId])
+  @@index([tagId])
+}
+
+model UserPreferredNeighborhood {
+  profileId      String
+  neighborhoodId String
+  profile        UserPreferenceProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  neighborhood   Neighborhood          @relation(fields: [neighborhoodId], references: [id], onDelete: Cascade)
+
+  @@id([profileId, neighborhoodId])
+  @@index([neighborhoodId])
+}
+
+model FavoriteVenue {
+  id        String   @id @default(cuid())
+  userId    String
+  venueId   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  venue     Venue    @relation(fields: [venueId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, venueId])
+  @@index([venueId])
+}
+
+model GroupSession {
+  id                     String             @id @default(cuid())
+  hostUserId             String
+  title                  String
+  publicToken            String             @unique
+  status                 GroupSessionStatus @default(OPEN)
+  allowGuestVoting       Boolean            @default(true)
+  allowVeto              Boolean            @default(false)
+  maxVotesPerParticipant Int                @default(3)
+  selectedOptionId       String?            @unique
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+  closedAt               DateTime?
+  expiresAt              DateTime?
+  host                   User               @relation("GroupSessionHost", fields: [hostUserId], references: [id], onDelete: Restrict)
+  selectedOption         GroupOption?       @relation("SelectedGroupOption", fields: [selectedOptionId], references: [id], onDelete: SetNull)
+  participants           GroupParticipant[]
+  options                GroupOption[]      @relation("GroupSessionOptions")
+  spins                  RouletteSpin[]
+
+  @@index([hostUserId, status, createdAt])
+  @@index([status, expiresAt])
+}
+
+model GroupParticipant {
+  id                String         @id @default(cuid())
+  sessionId         String
+  userId            String?
+  displayName       String
+  guestTokenHash    String?        @unique
+  isHost            Boolean        @default(false)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  lastInteractionAt DateTime       @default(now())
+  session           GroupSession   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user              User?          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  votes             GroupVote[]
+  vetoes            GroupVeto[]
+  spins             RouletteSpin[] @relation("RouletteSpinActor")
+
+  @@unique([sessionId, userId])
+  @@index([sessionId, createdAt])
+}
+
+model GroupOption {
+  id                 String         @id @default(cuid())
+  sessionId          String
+  venueId            String
+  active             Boolean        @default(true)
+  removedAt          DateTime?
+  createdAt          DateTime       @default(now())
+  session            GroupSession   @relation("GroupSessionOptions", fields: [sessionId], references: [id], onDelete: Cascade)
+  venue              Venue          @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  selectedBySessions GroupSession[] @relation("SelectedGroupOption")
+  votes              GroupVote[]
+  vetoes             GroupVeto[]
+  wonSpins           RouletteSpin[] @relation("RouletteWinningOption")
+
+  @@unique([sessionId, venueId])
+  @@index([sessionId, active])
+}
+
+model GroupVote {
+  id            String           @id @default(cuid())
+  participantId String
+  optionId      String
+  createdAt     DateTime         @default(now())
+  participant   GroupParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  option        GroupOption      @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, optionId])
+  @@index([optionId])
+}
+
+model GroupVeto {
+  id            String           @id @default(cuid())
+  participantId String
+  optionId      String
+  createdAt     DateTime         @default(now())
+  participant   GroupParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  option        GroupOption      @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@unique([participantId, optionId])
+  @@index([optionId])
+}
+
+model RouletteSpin {
+  id                String           @id @default(cuid())
+  sessionId         String
+  executedById      String
+  winningOptionId   String
+  eligibleOptionIds Json
+  algorithmVersion  String           @default("uniform-v1")
+  createdAt         DateTime         @default(now())
+  session           GroupSession     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  executedBy        GroupParticipant @relation("RouletteSpinActor", fields: [executedById], references: [id], onDelete: Restrict)
+  winningOption     GroupOption      @relation("RouletteWinningOption", fields: [winningOptionId], references: [id], onDelete: Restrict)
+
+  @@index([sessionId, createdAt])
+}
+
+model DiscoverySettings {
+  id                        String                   @id @default("global")
+  publicationMode           DiscoveryPublicationMode @default(ALL_AS_DRAFT)
+  aiVerificationMode        AiVerificationMode       @default(MANUAL)
+  minimumSecondCheckDelayMs Int                      @default(60000)
+  pastWindowDays            Int                      @default(1)
+  futureWindowDays          Int                      @default(180)
+  maxPagesPerRun            Int                      @default(20)
+  maxPagesPerDomain         Int                      @default(5)
+  updatedById               String?
+  createdAt                 DateTime                 @default(now())
+  updatedAt                 DateTime                 @updatedAt
+}
+
+model VenueSourceProfile {
+  id                String   @id @default(cuid())
+  venueId           String   @unique
+  officialDomain    String?
+  homePageUrl       String?
+  agendaPageUrl     String?
+  ticketPageUrls    Json?
+  aliases           Json?
+  preferredStrategy String?
+  allowedDomains    Json?
+  searchTerms       Json?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  venue             Venue    @relation(fields: [venueId], references: [id], onDelete: Restrict)
+}
+
+model CrawlRun {
+  id               String            @id @default(cuid())
+  venueId          String?
+  agendaSourceId   String?
+  triggeredById    String?
+  status           CrawlRunStatus    @default(PENDING)
+  dryRun           Boolean           @default(true)
+  searchEnabled    Boolean           @default(false)
+  startedAt        DateTime?
+  completedAt      DateTime?
+  pagesAttempted   Int               @default(0)
+  pagesFetched     Int               @default(0)
+  candidatesFound  Int               @default(0)
+  draftsCreated    Int               @default(0)
+  autoPublished    Int               @default(0)
+  errorMessage     String?
+  summary          Json?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  venue            Venue?            @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  agendaSource     AgendaSource?     @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+  discoveredUrls   DiscoveredUrl[]
+  candidates       EventCandidate[]
+  socialPostImport SocialPostImport?
+
+  @@index([status, createdAt])
+  @@index([venueId, createdAt])
+  @@index([agendaSourceId, createdAt])
+}
+
+model DiscoveredUrl {
+  id               String                 @id @default(cuid())
+  crawlRunId       String
+  venueId          String?
+  agendaSourceId   String?
+  url              String
+  canonicalUrl     String
+  discoveryMethod  String
+  title            String?
+  snippet          String?
+  status           DiscoveredUrlStatus    @default(DISCOVERED)
+  httpStatus       Int?
+  contentType      String?
+  contentLength    Int?
+  contentHash      String?
+  etag             String?
+  lastModified     String?
+  fetchedAt        DateTime?
+  structuredData   Json?
+  metadata         Json?
+  evidenceSnippets Json?
+  errorMessage     String?
+  createdAt        DateTime               @default(now())
+  updatedAt        DateTime               @updatedAt
+  crawlRun         CrawlRun               @relation(fields: [crawlRunId], references: [id], onDelete: Cascade)
+  venue            Venue?                 @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  agendaSource     AgendaSource?          @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+  candidateSources EventCandidateSource[]
+
+  @@unique([crawlRunId, canonicalUrl])
+  @@index([canonicalUrl])
+  @@index([venueId, status])
+}
+
+model EventCandidate {
+  id                   String                 @id @default(cuid())
+  crawlRunId           String
+  venueId              String?
+  draftId              String?                @unique
+  status               EventCandidateStatus   @default(DISCOVERED)
+  title                String?
+  normalizedTitle      String?
+  description          String?
+  startAt              DateTime?
+  originalStartOffset  String?
+  endAt                DateTime?
+  lastEntryAt          DateTime?
+  timezone             String                 @default("America/Sao_Paulo")
+  isFree               Boolean?
+  priceMin             Decimal?               @db.Decimal(10, 2)
+  priceMax             Decimal?               @db.Decimal(10, 2)
+  currency             String?
+  ticketUrl            String?
+  organizer            String?
+  attractions          Json?
+  hasOpenBar           Boolean?
+  openBarDescription   String?
+  openBarStartAt       DateTime?
+  openBarEndAt         DateTime?
+  externalStatus       String?
+  canonicalUrl         String?
+  fingerprint          String?
+  fuzzyFingerprint     String?
+  overallConfidence    Int                    @default(0)
+  fullyVerified        Boolean                @default(false)
+  secondCheckStatus    SecondCheckStatus      @default(NOT_STARTED)
+  firstNormalizedHash  String?
+  secondNormalizedHash String?
+  warnings             Json?
+  criticalWarnings     Json?
+  possibleDuplicateId  String?
+  collectedAt          DateTime?
+  verifiedAt           DateTime?
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
+  crawlRun             CrawlRun               @relation(fields: [crawlRunId], references: [id], onDelete: Cascade)
+  venue                Venue?                 @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  draft                ImportedEventDraft?    @relation(fields: [draftId], references: [id], onDelete: SetNull)
+  sources              EventCandidateSource[]
+  fields               ExtractedEventField[]
+  verificationRuns     VerificationRun[]
+  mediaCandidates      MediaCandidate[]
+  socialPostEvents     SocialPostEvent[]
+  venueCandidateId     String?
+  venueCandidate       VenueCandidate?        @relation(fields: [venueCandidateId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([venueId, startAt])
+  @@index([fingerprint])
+  @@index([fuzzyFingerprint])
+  @@index([venueCandidateId])
+}
+
+model EventCandidateSource {
+  id              String         @id @default(cuid())
+  candidateId     String
+  agendaSourceId  String?
+  discoveredUrlId String?
+  sourceUrl       String
+  sourceRole      String
+  contentHash     String?
+  confidence      Int            @default(0)
+  firstSeenAt     DateTime       @default(now())
+  lastSeenAt      DateTime       @default(now())
+  candidate       EventCandidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  agendaSource    AgendaSource?  @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+  discoveredUrl   DiscoveredUrl? @relation(fields: [discoveredUrlId], references: [id], onDelete: SetNull)
+
+  @@unique([candidateId, sourceUrl])
+  @@index([agendaSourceId])
+}
+
+model ExtractedEventField {
+  id               String               @id @default(cuid())
+  candidateId      String
+  fieldName        String
+  value            Json?
+  status           ExtractedFieldStatus
+  confidence       Int
+  sourceUrl        String
+  sourceType       String
+  extractionMethod String
+  evidence         String?
+  collectionPass   Int                  @default(1)
+  extractedAt      DateTime             @default(now())
+  candidate        EventCandidate       @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId, fieldName, collectionPass])
+}
+
+model VerificationRun {
+  id                  String                @id @default(cuid())
+  candidateId         String
+  provider            VerificationProvider
+  model               String
+  effort              String
+  promptVersion       String
+  promptHash          String
+  inputHash           String
+  status              VerificationRunStatus @default(PENDING)
+  startedAt           DateTime?
+  completedAt         DateTime?
+  durationMs          Int?
+  inputTokens         Int?
+  outputTokens        Int?
+  cacheReadTokens     Int?
+  cacheCreationTokens Int?
+  stopReason          String?
+  result              Json?
+  errorMessage        String?
+  requestId           String?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+  candidate           EventCandidate        @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@index([candidateId, createdAt])
+  @@index([inputHash, promptVersion, status])
+}
+
+model MediaCandidate {
+  id                  String               @id @default(cuid())
+  candidateId         String?
+  venueId             String?
+  agendaSourceId      String?
+  socialPostSlideId   String?
+  type                MediaCandidateType
+  url                 String
+  sourceUrl           String
+  mimeType            String?
+  width               Int?
+  height              Int?
+  aspectRatio         Decimal?             @db.Decimal(8, 4)
+  contentHash         String?
+  perceptualHash      String?
+  confidence          Int                  @default(0)
+  discoveryMethod     String
+  status              MediaCandidateStatus @default(DISCOVERED)
+  rightsStatus        MediaRightsStatus    @default(RIGHTS_UNVERIFIED)
+  possibleFavicon     Boolean              @default(false)
+  possiblePlaceholder Boolean              @default(false)
+  collectedAt         DateTime             @default(now())
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  candidate           EventCandidate?      @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  venue               Venue?               @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  agendaSource        AgendaSource?        @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+  socialPostSlide     SocialPostSlide?     @relation(fields: [socialPostSlideId], references: [id], onDelete: SetNull)
+
+  @@unique([type, url, sourceUrl])
+  @@index([candidateId, status])
+  @@index([venueId, type, status])
+  @@index([socialPostSlideId])
+}
+
+model SocialPostImport {
+  id              String                 @id @default(cuid())
+  createdById     String
+  agendaSourceId  String
+  crawlRunId      String                 @unique
+  venueId         String?
+  postUrl         String
+  profileHandle   String
+  caption         String?
+  publishedAt     DateTime?
+  timezone        String                 @default("America/Sao_Paulo")
+  status          SocialPostImportStatus @default(UPLOADED)
+  inputHash       String
+  promptVersion   String?
+  warningMessage  String?
+  errorMessage    String?
+  analysisSummary Json?
+  draftsCreated   Int                    @default(0)
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  processedAt     DateTime?
+  discardedAt     DateTime?
+
+  createdBy       User                  @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  agendaSource    AgendaSource          @relation(fields: [agendaSourceId], references: [id], onDelete: Restrict)
+  crawlRun        CrawlRun              @relation(fields: [crawlRunId], references: [id], onDelete: Cascade)
+  venue           Venue?                @relation(fields: [venueId], references: [id], onDelete: SetNull)
+  slides          SocialPostSlide[]
+  events          SocialPostEvent[]
+  venueCandidates VenueCandidate[]
+  extractionRuns  SocialExtractionRun[]
+
+  @@unique([postUrl, inputHash])
+  @@index([status, createdAt])
+  @@index([profileHandle, publishedAt])
+  @@index([venueId, createdAt])
+}
+
+model SocialPostSlide {
+  id                       String          @id @default(cuid())
+  socialPostImportId       String
+  position                 Int
+  originalFileName         String
+  originalStoragePath      String?
+  analysisStoragePath      String?
+  contentHash              String
+  mimeType                 String
+  width                    Int
+  height                   Int
+  fileSize                 Int
+  type                     SocialSlideType @default(UNKNOWN)
+  classificationConfidence Int             @default(0)
+  rawText                  String?
+  normalizedText           String?
+  possibleDates            Json?
+  possibleTitles           Json?
+  evidenceRegions          Json?
+  warnings                 Json?
+  errors                   Json?
+  createdAt                DateTime        @default(now())
+  updatedAt                DateTime        @updatedAt
+
+  socialPostImport SocialPostImport @relation(fields: [socialPostImportId], references: [id], onDelete: Cascade)
+  mediaCandidates  MediaCandidate[]
+  mediaAssets      SocialMediaAsset[]
+
+  @@unique([socialPostImportId, position])
+  @@unique([socialPostImportId, contentHash])
+  @@index([contentHash])
+}
+
+model SocialMediaAsset {
+  id                String                     @id @default(cuid())
+  socialPostSlideId String
+  variant           SocialMediaAssetVariant
+  provider          SocialMediaStorageProvider
+  storageKey        String
+  publicId          String?
+  assetId           String?
+  resourceType      String?
+  deliveryType      String?
+  format            String?
+  mimeType          String?
+  width             Int?
+  height            Int?
+  fileSize          Int?
+  deletedAt         DateTime?
+  createdAt         DateTime                   @default(now())
+  updatedAt         DateTime                   @updatedAt
+
+  slide SocialPostSlide @relation(fields: [socialPostSlideId], references: [id], onDelete: Cascade)
+
+  @@unique([socialPostSlideId, variant])
+  @@unique([provider, assetId])
+  @@index([provider, publicId])
+  @@index([deletedAt])
+}
+
+model SocialPostEvent {
+  id                 String    @id @default(cuid())
+  socialPostImportId String
+  candidateId        String
+  temporaryId        String
+  extractionPayload  Json
+  reconciledPayload  Json?
+  rejectedAt         DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  socialPostImport SocialPostImport @relation(fields: [socialPostImportId], references: [id], onDelete: Cascade)
+  candidate        EventCandidate   @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([socialPostImportId, temporaryId])
+  @@unique([socialPostImportId, candidateId])
+  @@index([candidateId])
+}
+
+model VenueCandidate {
+  id                   String               @id @default(cuid())
+  socialPostImportId   String
+  name                 String
+  normalizedName       String
+  address              String?
+  socialProfile        String?
+  sourceUrl            String
+  evidence             Json?
+  confidence           Int                  @default(0)
+  possibleMatchVenueId String?
+  status               VenueCandidateStatus @default(DISCOVERED)
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  socialPostImport   SocialPostImport @relation(fields: [socialPostImportId], references: [id], onDelete: Cascade)
+  possibleMatchVenue Venue?           @relation("VenueCandidatePossibleMatch", fields: [possibleMatchVenueId], references: [id], onDelete: SetNull)
+  eventCandidates    EventCandidate[]
+
+  @@unique([socialPostImportId, normalizedName])
+  @@index([normalizedName, status])
+  @@index([possibleMatchVenueId])
+}
+
+model SocialExtractionRun {
+  id                  String                @id @default(cuid())
+  socialPostImportId  String
+  provider            VerificationProvider
+  model               String
+  effort              String
+  promptVersion       String
+  promptHash          String
+  inputHash           String
+  status              VerificationRunStatus @default(PENDING)
+  startedAt           DateTime?
+  completedAt         DateTime?
+  durationMs          Int?
+  inputTokens         Int?
+  outputTokens        Int?
+  cacheReadTokens     Int?
+  cacheCreationTokens Int?
+  estimatedCostUsd    Decimal?              @db.Decimal(12, 6)
+  stopReason          String?
+  result              Json?
+  errorMessage        String?
+  requestId           String?
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  socialPostImport SocialPostImport @relation(fields: [socialPostImportId], references: [id], onDelete: Cascade)
+
+  @@index([socialPostImportId, createdAt])
+  @@index([inputHash, promptVersion, status])
+}

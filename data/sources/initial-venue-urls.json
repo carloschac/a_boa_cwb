@@ -1,0 +1,70 @@
+[
+  {
+    "name": "James Bar",
+    "unitConstraint": null,
+    "urls": [
+      "https://linktr.ee/jamesbar",
+      "https://www.instagram.com/jamesbarcwb/",
+      "https://rolezero.com.br/curitiba/lugar/jamesbarcwb"
+    ]
+  },
+  {
+    "name": "Janela Bar Prudente",
+    "unitConstraint": "Usar somente a unidade Prudente.",
+    "urls": [
+      "https://janelabar.com.br/",
+      "https://janelabar.com.br/cidade/curitiba/",
+      "https://www.instagram.com/janelabar/"
+    ]
+  },
+  {
+    "name": "Ruína Bar",
+    "unitConstraint": null,
+    "urls": [
+      "https://www.instagram.com/ruinabar/",
+      "https://restaurantguru.com.br/Ruina-Bar-Curitiba"
+    ]
+  },
+  {
+    "name": "Pedrão Bar",
+    "unitConstraint": null,
+    "urls": [
+      "https://pedraolar.com.br/",
+      "https://lnk.bio/pedraolar",
+      "https://www.instagram.com/pedraolar/"
+    ]
+  },
+  {
+    "name": "Portal Kirin",
+    "unitConstraint": "Tratar o perfil e as informações como pendentes quando a identidade não puder ser confirmada claramente.",
+    "urls": [
+      "https://www.instagram.com/portalkirin/",
+      "https://www.corner.inc/place/pQXNMnkCELwY",
+      "https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/"
+    ]
+  },
+  {
+    "name": "Boteco do Didi",
+    "unitConstraint": "Usar somente a unidade da Rua Chile.",
+    "urls": [
+      "https://www.instagram.com/botecodo_didi/",
+      "https://restaurantguru.com.br/Didis-Bar-Curitiba"
+    ]
+  },
+  {
+    "name": "Paradoja Karaokê Bar",
+    "unitConstraint": "Usar somente a unidade da Rua Trajano Reis.",
+    "urls": [
+      "https://www.instagram.com/redeparadoja/",
+      "https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"
+    ]
+  },
+  {
+    "name": "Bar do Alemão",
+    "unitConstraint": null,
+    "urls": [
+      "https://www.bardoalemaocuritiba.com.br/",
+      "https://turismo.curitiba.pr.gov.br/conteudos/alemao/42/"
+    ]
+  }
+]

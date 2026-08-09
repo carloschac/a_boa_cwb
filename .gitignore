@@ -73,11 +73,8 @@ web_modules/
 .yarn-integrity
 
 # dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+.env*
+!.env.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -85,7 +82,23 @@ web_modules/
 
 # Next.js build output
 .next
+test-results
+playwright-report
+screenshots/
 out
+/src/generated/prisma
+/data/social-imports/
+/tmp/
+
+# Local databases and browser/debug captures
+*.db
+*.sqlite
+*.sqlite3
+*.har
+.vercel/
+
+# Empty local scratch fixture; canonical fixtures live under tangie/.
+/tests/fixtures/social/tst2.json
 
 # Nuxt.js build / generate output
 .nuxt

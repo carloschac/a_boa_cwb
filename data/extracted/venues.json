@@ -1,0 +1,523 @@
+[
+  {
+    "name": "James Bar",
+    "slug": "james-bar",
+    "description": "Bar em Curitiba com 26 anos de história.",
+    "city": "Curitiba",
+    "neighborhood": "Centro",
+    "addressLine": "Al. Dr. Carlos de Carvalho, 680",
+    "postalCode": null,
+    "latitude": null,
+    "longitude": null,
+    "category": null,
+    "suggestedCategory": "bar",
+    "priceLevel": null,
+    "externalUrl": "https://barjames.com.br/365james",
+    "instagramUrl": "https://www.instagram.com/jamesbarcwb/",
+    "phone": null,
+    "tags": [],
+    "suggestedTags": ["musica-ao-vivo", "dancar"],
+    "sourceUrls": [
+      {
+        "url": "https://linktr.ee/jamesbar",
+        "sourceType": "OFFICIAL_LINK_HUB",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://www.instagram.com/jamesbarcwb/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://rolezero.com.br/curitiba/lugar/jamesbarcwb",
+        "sourceType": "COMPLEMENTARY_DIRECTORY",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://barjames.com.br/365james",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://linktr.ee/jamesbar"],
+      "city": ["https://rolezero.com.br/curitiba/lugar/jamesbarcwb"],
+      "neighborhood": ["https://rolezero.com.br/curitiba/lugar/jamesbarcwb"],
+      "addressLine": ["https://rolezero.com.br/curitiba/lugar/jamesbarcwb"],
+      "externalUrl": ["https://linktr.ee/jamesbar"],
+      "instagramUrl": [
+        "https://linktr.ee/jamesbar",
+        "https://rolezero.com.br/curitiba/lugar/jamesbarcwb"
+      ]
+    },
+    "confidence": 0.78,
+    "missingFields": ["postalCode", "latitude", "longitude", "category", "priceLevel", "phone"],
+    "conflicts": [],
+    "notes": [
+      "A confiança combina o hub oficial e o site oficial com endereço obtido em fonte complementar.",
+      "O Instagram não apresentou conteúdo do perfil utilizável durante a coleta.",
+      "Categoria e tags são apenas sugestões compatíveis com o catálogo atual."
+    ]
+  },
+  {
+    "name": "Janela Bar Prudente",
+    "slug": "janela-bar-prudente",
+    "description": "Unidade curitibana da rede Janela Bar, cuja proposta geral inclui bebidas, hambúrgueres, chope e entretenimento.",
+    "city": "Curitiba",
+    "neighborhood": null,
+    "addressLine": null,
+    "postalCode": null,
+    "latitude": null,
+    "longitude": null,
+    "category": null,
+    "suggestedCategory": "bar",
+    "priceLevel": null,
+    "externalUrl": "https://janelabar.com.br/loja/janela-bar-prudente/",
+    "instagramUrl": "https://www.instagram.com/janelabar/",
+    "phone": null,
+    "tags": [],
+    "suggestedTags": ["para-conversar"],
+    "sourceUrls": [
+      {
+        "url": "https://janelabar.com.br/",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://janelabar.com.br/cidade/curitiba/",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://janelabar.com.br/loja/janela-bar-prudente/",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://www.instagram.com/janelabar/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://janelabar.com.br/"],
+      "city": ["https://janelabar.com.br/cidade/curitiba/"],
+      "externalUrl": ["https://janelabar.com.br/cidade/curitiba/"],
+      "instagramUrl": ["https://www.instagram.com/janelabar/"]
+    },
+    "confidence": 0.58,
+    "missingFields": [
+      "neighborhood",
+      "addressLine",
+      "postalCode",
+      "latitude",
+      "longitude",
+      "category",
+      "priceLevel",
+      "phone"
+    ],
+    "conflicts": [
+      {
+        "field": "addressLine",
+        "values": [
+          {
+            "value": "Av. Vicente Machado, 1047 - Centro, Curitiba",
+            "sourceUrl": "https://janelabar.com.br/"
+          }
+        ],
+        "resolution": "Não consolidado: o valor aparece no rodapé geral e não ficou comprovado que pertence à unidade Prudente."
+      },
+      {
+        "field": "phone",
+        "values": [
+          {
+            "value": "(41) 99156-5999",
+            "sourceUrl": "https://janelabar.com.br/"
+          }
+        ],
+        "resolution": "Não consolidado: o telefone aparece no rodapé geral e não ficou comprovado que pertence à unidade Prudente."
+      }
+    ],
+    "notes": [
+      "A página oficial confirma a existência da unidade Prudente em Curitiba, mas a rota da unidade exibiu conteúdo genérico.",
+      "O Instagram fornecido não apresentou conteúdo do perfil utilizável durante a coleta.",
+      "A confiança foi reduzida porque endereço e telefone específicos da unidade não puderam ser confirmados.",
+      "Categoria e tag são apenas sugestões."
+    ]
+  },
+  {
+    "name": "Ruína Bar",
+    "slug": "ruina-bar",
+    "description": "Pub e bar com oferta de bebidas, hambúrgueres e sanduíches.",
+    "city": "Curitiba",
+    "neighborhood": null,
+    "addressLine": "Alameda Dr. Carlos de Carvalho, 1166",
+    "postalCode": "80730-201",
+    "latitude": -25.4353224,
+    "longitude": -49.2860739,
+    "category": "bar",
+    "suggestedCategory": null,
+    "priceLevel": null,
+    "externalUrl": null,
+    "instagramUrl": "https://www.instagram.com/ruinabar/",
+    "phone": "+55 41 98862-2345",
+    "tags": [],
+    "suggestedTags": ["ao-ar-livre", "para-conversar"],
+    "sourceUrls": [
+      {
+        "url": "https://www.instagram.com/ruinabar/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://restaurantguru.com.br/Ruina-Bar-Curitiba",
+        "sourceType": "COMPLEMENTARY_DIRECTORY",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "city": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "addressLine": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "postalCode": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "latitude": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "longitude": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "category": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "phone": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"],
+      "instagramUrl": ["https://restaurantguru.com.br/Ruina-Bar-Curitiba"]
+    },
+    "confidence": 0.76,
+    "missingFields": ["neighborhood", "priceLevel", "externalUrl"],
+    "conflicts": [
+      {
+        "field": "priceLevel",
+        "values": [
+          {
+            "value": "$$$$",
+            "sourceUrl": "https://restaurantguru.com.br/Ruina-Bar-Curitiba"
+          },
+          {
+            "value": "BRL 20-40 por pessoa",
+            "sourceUrl": "https://restaurantguru.com.br/Ruina-Bar-Curitiba"
+          }
+        ],
+        "resolution": "Não consolidado: a simbologia e o intervalo exibidos na mesma página não dão base segura para mapear a escala 1-4."
+      }
+    ],
+    "notes": [
+      "A confiança é moderada porque os dados consolidados vieram de uma única fonte complementar.",
+      "O Instagram não apresentou conteúdo do perfil utilizável durante a coleta.",
+      "As tags são sugestões baseadas nas características exibidas pela fonte."
+    ]
+  },
+  {
+    "name": "Pedrão Bar",
+    "slug": "pedrao-bar",
+    "description": "Bar universitário de Curitiba voltado a festas, música e bebidas.",
+    "city": "Curitiba",
+    "neighborhood": "Jardim Botânico",
+    "addressLine": "R. Dr. Salvador de Maio, 55",
+    "postalCode": "80210-136",
+    "latitude": null,
+    "longitude": null,
+    "category": "bar",
+    "suggestedCategory": null,
+    "priceLevel": null,
+    "externalUrl": "https://pedraolar.com.br/",
+    "instagramUrl": "https://www.instagram.com/pedraolar/",
+    "phone": "(41) 99826-0472",
+    "tags": [],
+    "suggestedTags": ["musica-ao-vivo", "dancar"],
+    "sourceUrls": [
+      {
+        "url": "https://pedraolar.com.br/",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://pedraolar.com.br/index.php/eventos/",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://lnk.bio/pedraolar",
+        "sourceType": "OFFICIAL_LINK_HUB",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://www.instagram.com/pedraolar/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://pedraolar.com.br/"],
+      "city": ["https://pedraolar.com.br/"],
+      "neighborhood": ["https://pedraolar.com.br/"],
+      "addressLine": ["https://pedraolar.com.br/"],
+      "postalCode": ["https://pedraolar.com.br/"],
+      "category": ["https://pedraolar.com.br/"],
+      "externalUrl": ["https://pedraolar.com.br/"],
+      "instagramUrl": ["https://pedraolar.com.br/"],
+      "phone": ["https://pedraolar.com.br/"]
+    },
+    "confidence": 0.95,
+    "missingFields": ["latitude", "longitude", "priceLevel"],
+    "conflicts": [],
+    "notes": [
+      "A confiança é alta porque os dados cadastrais vieram do site oficial e a agenda do hub oficial.",
+      "O Instagram não apresentou conteúdo do perfil utilizável durante a coleta.",
+      "As tags são sugestões; não foram gravadas como confirmadas."
+    ]
+  },
+  {
+    "name": "Portal Kirin",
+    "slug": "portal-kirin",
+    "description": "Listening bar de estética asiática e urbana, com ambiente de baixa iluminação, bebidas e proposta musical alternativa.",
+    "city": "Curitiba",
+    "neighborhood": "Centro",
+    "addressLine": "Tv. Monteiro Lobato, 42",
+    "postalCode": null,
+    "latitude": -25.4305835,
+    "longitude": -49.2828425,
+    "category": null,
+    "suggestedCategory": "bar",
+    "priceLevel": null,
+    "externalUrl": null,
+    "instagramUrl": "https://www.instagram.com/portalkirin/",
+    "phone": null,
+    "tags": [],
+    "suggestedTags": ["alternativo", "dancar", "musica-ao-vivo"],
+    "sourceUrls": [
+      {
+        "url": "https://www.instagram.com/portalkirin/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://www.corner.inc/place/pQXNMnkCELwY",
+        "sourceType": "COMPLEMENTARY_DIRECTORY",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/",
+        "sourceType": "EDITORIAL",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/"],
+      "city": [
+        "https://www.corner.inc/place/pQXNMnkCELwY",
+        "https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/"
+      ],
+      "neighborhood": [
+        "https://www.corner.inc/place/pQXNMnkCELwY",
+        "https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/"
+      ],
+      "addressLine": [
+        "https://www.corner.inc/place/pQXNMnkCELwY",
+        "https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/"
+      ],
+      "latitude": ["https://www.corner.inc/place/pQXNMnkCELwY"],
+      "longitude": ["https://www.corner.inc/place/pQXNMnkCELwY"],
+      "instagramUrl": [
+        "https://www.corner.inc/place/pQXNMnkCELwY",
+        "https://curitibacult.com.br/listening-bar-em-curitiba-veja-06-opcoes-para-conhecer-na-cidade/"
+      ]
+    },
+    "confidence": 0.72,
+    "missingFields": ["postalCode", "category", "priceLevel", "externalUrl", "phone"],
+    "conflicts": [],
+    "notes": [
+      "As duas fontes complementares convergem em nome, endereço e Instagram, mas não há site oficial acessível para confirmação.",
+      "O perfil e os dados devem permanecer pendentes de confirmação manual, conforme solicitado.",
+      "O Instagram não apresentou conteúdo do perfil utilizável durante a coleta.",
+      "Categoria e tags são sugestões."
+    ]
+  },
+  {
+    "name": "Boteco do Didi",
+    "slug": "boteco-do-didi",
+    "description": "Pub e bar da Rua Chile com petiscos, cerveja e ambiente casual.",
+    "city": "Curitiba",
+    "neighborhood": null,
+    "addressLine": "R. Chile, 1578",
+    "postalCode": "80230-090",
+    "latitude": -25.440918,
+    "longitude": -49.27131,
+    "category": "bar",
+    "suggestedCategory": null,
+    "priceLevel": null,
+    "externalUrl": null,
+    "instagramUrl": "https://www.instagram.com/botecodo_didi/",
+    "phone": "+55 41 3015-0764",
+    "tags": [],
+    "suggestedTags": ["ao-ar-livre", "para-conversar"],
+    "sourceUrls": [
+      {
+        "url": "https://www.instagram.com/botecodo_didi/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://restaurantguru.com.br/Didis-Bar-Curitiba",
+        "sourceType": "COMPLEMENTARY_DIRECTORY",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "city": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "addressLine": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "postalCode": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "latitude": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "longitude": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "category": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "phone": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"],
+      "instagramUrl": ["https://restaurantguru.com.br/Didis-Bar-Curitiba"]
+    },
+    "confidence": 0.76,
+    "missingFields": ["neighborhood", "priceLevel", "externalUrl"],
+    "conflicts": [
+      {
+        "field": "priceLevel",
+        "values": [
+          {
+            "value": "$$$$",
+            "sourceUrl": "https://restaurantguru.com.br/Didis-Bar-Curitiba"
+          },
+          {
+            "value": "BRL 20-40 por pessoa",
+            "sourceUrl": "https://restaurantguru.com.br/Didis-Bar-Curitiba"
+          }
+        ],
+        "resolution": "Não consolidado: a simbologia e o intervalo exibidos na mesma página não dão base segura para mapear a escala 1-4."
+      }
+    ],
+    "notes": [
+      "O endereço confirma que os dados pertencem à unidade da Rua Chile.",
+      "A confiança é moderada porque os dados consolidados vieram de uma única fonte complementar.",
+      "O Instagram não apresentou conteúdo do perfil utilizável durante a coleta.",
+      "As tags são sugestões."
+    ]
+  },
+  {
+    "name": "Paradoja Karaokê Bar",
+    "slug": "paradoja-karaoke-bar",
+    "description": "Pub e bar com karaokê, bebidas e opções de lanches.",
+    "city": "Curitiba",
+    "neighborhood": null,
+    "addressLine": "Rua Trajano Reis, 260",
+    "postalCode": "80510-220",
+    "latitude": -25.4249984,
+    "longitude": -49.273924,
+    "category": "bar",
+    "suggestedCategory": null,
+    "priceLevel": null,
+    "externalUrl": null,
+    "instagramUrl": "https://www.instagram.com/redeparadoja/",
+    "phone": "+55 41 99797-2353",
+    "tags": [],
+    "suggestedTags": ["dancar", "para-conversar"],
+    "sourceUrls": [
+      {
+        "url": "https://www.instagram.com/redeparadoja/",
+        "sourceType": "INSTAGRAM",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2",
+        "sourceType": "COMPLEMENTARY_DIRECTORY",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "city": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "addressLine": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "postalCode": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "latitude": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "longitude": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "category": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "phone": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"],
+      "instagramUrl": ["https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"]
+    },
+    "confidence": 0.78,
+    "missingFields": ["neighborhood", "priceLevel", "externalUrl"],
+    "conflicts": [
+      {
+        "field": "priceLevel",
+        "values": [
+          {
+            "value": "$$$$",
+            "sourceUrl": "https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"
+          },
+          {
+            "value": "BRL 20-40 por pessoa",
+            "sourceUrl": "https://restaurantguru.com.br/Paradoja-Burger-Curitiba-2"
+          }
+        ],
+        "resolution": "Não consolidado: a simbologia e o intervalo exibidos na mesma página não dão base segura para mapear a escala 1-4."
+      }
+    ],
+    "notes": [
+      "O endereço confirma que os dados pertencem à unidade da Rua Trajano Reis.",
+      "O perfil de Instagram fornecido retornou página indisponível e precisa de revisão manual.",
+      "A confiança é moderada porque os dados consolidados vieram de uma única fonte complementar.",
+      "As tags são sugestões."
+    ]
+  },
+  {
+    "name": "Bar do Alemão",
+    "slug": "bar-do-alemao",
+    "description": "Bar tradicional de ambiente inspirado em tabernas germânicas, situado no Centro Histórico de Curitiba desde 1979.",
+    "city": "Curitiba",
+    "neighborhood": "Centro Histórico",
+    "addressLine": "Rua Dr. Claudino dos Santos, 63",
+    "postalCode": null,
+    "latitude": null,
+    "longitude": null,
+    "category": "bar",
+    "suggestedCategory": null,
+    "priceLevel": null,
+    "externalUrl": "https://www.bardoalemaocuritiba.com.br/",
+    "instagramUrl": "https://instagram.com/bardoalemaooficial",
+    "phone": "(41) 3225-3536",
+    "tags": [],
+    "suggestedTags": ["para-conversar"],
+    "sourceUrls": [
+      {
+        "url": "https://www.bardoalemaocuritiba.com.br/",
+        "sourceType": "OFFICIAL_WEBSITE",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      },
+      {
+        "url": "https://turismo.curitiba.pr.gov.br/conteudos/alemao/42/",
+        "sourceType": "INSTITUTIONAL",
+        "accessedAt": "2026-07-23T13:29:44.2779768-03:00"
+      }
+    ],
+    "fieldSources": {
+      "description": ["https://www.bardoalemaocuritiba.com.br/"],
+      "city": ["https://www.bardoalemaocuritiba.com.br/"],
+      "neighborhood": ["https://www.bardoalemaocuritiba.com.br/"],
+      "addressLine": ["https://www.bardoalemaocuritiba.com.br/"],
+      "category": [
+        "https://www.bardoalemaocuritiba.com.br/",
+        "https://turismo.curitiba.pr.gov.br/conteudos/alemao/42/"
+      ],
+      "externalUrl": ["https://www.bardoalemaocuritiba.com.br/"],
+      "instagramUrl": ["https://www.bardoalemaocuritiba.com.br/"],
+      "phone": ["https://www.bardoalemaocuritiba.com.br/"]
+    },
+    "confidence": 0.94,
+    "missingFields": ["postalCode", "latitude", "longitude", "priceLevel"],
+    "conflicts": [],
+    "notes": [
+      "A confiança é alta porque os dados vieram do site oficial e a existência do estabelecimento é corroborada pelo portal institucional.",
+      "A página institucional lista o Schwarzwald Bar do Alemão, mas não expôs detalhes cadastrais no conteúdo carregado.",
+      "A tag é apenas sugestão."
+    ]
+  }
+]

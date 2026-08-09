@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f8f7f4;
+  --foreground: #181512;
+  --surface: #ffffff;
+  --surface-soft: #f3f0eb;
+  --surface-raised: #ebe6df;
+  --border: #ded8d0;
+  --border-strong: #bdb4aa;
+  --muted: #716a62;
+  --muted-strong: #4b453f;
+  --accent: #e85d18;
+  --accent-hover: #c2410c;
+  --accent-soft: #fff0e5;
+  --shadow-card: 0 14px 34px -26px rgb(40 27 17 / 0.38);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0d0c0b;
+  --foreground: #faf7f2;
+  --surface: #171513;
+  --surface-soft: #201d1a;
+  --surface-raised: #2a2622;
+  --border: #35302b;
+  --border-strong: #554c44;
+  --muted: #aaa198;
+  --muted-strong: #d8d0c8;
+  --accent: #fb923c;
+  --accent-hover: #fdba74;
+  --accent-soft: #32190d;
+  --shadow-card: 0 20px 48px -28px rgb(0 0 0 / 0.9);
+}
+
+* {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.surface-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.visual-placeholder {
+  background-color: var(--surface-soft);
+}
+
+.visual-placeholder::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    currentColor 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+  content: "";
+  opacity: 0.055;
+}
+
+.section-shell {
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.surface-popover {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.interactive-button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.interactive-button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+  box-shadow: 0 8px 24px -18px rgb(0 0 0 / 0.7);
+  transform: translateY(-1px);
+}
+
+.interactive-button:focus-visible,
+.interactive-card:focus-within,
+.input-control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.interactive-card {
+  position: relative;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.interactive-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+  background: color-mix(in srgb, var(--surface) 94%, var(--accent));
+  box-shadow: 0 20px 45px -28px rgb(0 0 0 / 0.7);
+  transform: translateY(-3px);
+}
+
+.interactive-card:focus-within {
+  border-color: var(--accent);
+}
+
+.input-control {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.input-control::placeholder {
+  color: var(--muted);
+}
+
+.input-control:hover {
+  border-color: var(--border-strong);
+}
+
+.primary-action {
+  background: var(--accent);
+  color: #171717;
+  box-shadow: 0 8px 20px -12px
+    color-mix(in srgb, var(--accent) 75%, transparent);
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.primary-action:active,
+.interactive-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--accent);
+}
+
+select {
+  cursor: pointer;
+}
+
+.primary-action:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 12px 26px -12px
+    color-mix(in srgb, var(--accent) 80%, transparent);
+  transform: translateY(-1px) scale(1.01);
+}
+
+.primary-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.operational-shell {
+  min-height: 100vh;
+  color-scheme: dark;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  box-shadow: 0 0 0 100vmax #0a0a0a;
+  clip-path: inset(0 -100vmax);
+}
+
+.operational-shell :where(input, select, textarea) {
+  color-scheme: dark;
+  color: #f5f5f5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
