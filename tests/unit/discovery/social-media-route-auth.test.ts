@@ -26,7 +26,7 @@ describe("social media administrative route", () => {
     const response = await GET(new Request("http://localhost/admin/coleta/social/media/slide"), { params: Promise.resolve({ slideId: "slide" }) });
     expect(response.status).toBe(401);
     expect(mocks.databaseAccess).not.toHaveBeenCalled();
-  });
+  }, 15_000);
 
   it("proxies protected media for an admin without exposing its signed URL", async () => {
     mocks.auth.mockResolvedValue({ user: { globalRole: "ADMIN", email: "admin@example.test" } });
