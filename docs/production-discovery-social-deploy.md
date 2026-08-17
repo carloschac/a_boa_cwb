@@ -1,77 +1,52 @@
-# Pré-deploy de discovery/social
+# Pré-deploy de discovery, social e worker
 
-Este procedimento não autoriza o deploy. Execute-o somente após aprovação
-explícita e mantenha chamadas Anthropic e publicação desativadas durante o smoke.
+Este runbook não autoriza mudanças no Neon. O deploy exige aprovação explícita, snapshot confirmado e `current_database()=neondb`.
 
-## Guarda de operações sociais
-
-O primeiro deploy deve usar:
+## Estado seguro inicial
 
 ```env
 SOCIAL_OPERATIONS_ENABLED=false
 SOCIAL_PRODUCTION_DATABASE_NAME=neondb
 SOCIAL_MEDIA_STORAGE=cloudinary
+WORKER_PRODUCTION_ENABLED=false
+WORKER_PRODUCTION_DATABASE_NAME=neondb
+WORKER_ALLOW_ANTHROPIC=false
 ```
 
-Com o kill-switch ausente ou `false`, consultas administrativas e acesso à mídia
-por rota protegida continuam disponíveis, mas todas as mutações sociais são
-recusadas no servidor.
+O Cloudinary de produção deve usar API key dedicada, nunca a Root. Storage local é recusado em produção. Habilitar storage não habilita Anthropic nem publicação.
 
-| Ação | Classes de segurança |
-| --- | --- |
-| Consultar importações | `READ` |
-| Acessar mídia pelo proxy administrativo | `READ` |
-| Criar importação | `WRITE`, `STORAGE_WRITE` |
-| Fazer upload | `STORAGE_WRITE` |
-| Iniciar análise | `WRITE`, `EXTERNAL_AI` |
-| Reprocessar | `WRITE`, `EXTERNAL_AI` |
-| Salvar correção editorial | `WRITE` |
-| Criar drafts | `WRITE` |
-| Rejeitar evento extraído | `WRITE` |
-| Descartar importação e assets | `WRITE`, `STORAGE_WRITE` |
-
-Mesmo com o kill-switch habilitado, produção exige banco reconhecido como
-`neondb`, Cloudinary completo, `ALL_AS_DRAFT` e zero fontes com
-`allowAutoPublish=true`. A habilitação de storage não inicia Anthropic: análise e
-reprocessamento continuam dependendo de ação administrativa explícita.
-
-## Ordem e comando permitidos
-
-Ordem esperada:
+## Migrations pendentes e ordem
 
 1. `0011_event_discovery_pipeline`
 2. `0012_social_post_ingestion`
 3. `0013_social_media_storage`
+4. `0014_worker_and_retention`
 
-Único comando de aplicação permitido:
+Use somente:
 
 ```powershell
+npx prisma validate
+npx prisma migrate status
 npx prisma migrate deploy
 ```
 
-Nunca usar `prisma migrate reset`, `prisma db push` ou `prisma migrate dev` no
-Neon principal.
+Nunca use `prisma migrate reset`, `prisma db push` ou `prisma migrate dev` no Neon principal.
 
-## Checklist de recuperação no Neon
+## Recovery obrigatório
 
-1. Confirmar no Neon Console que o branch selecionado é o principal do projeto correto.
-2. Em **Backup & Restore**, criar um snapshot com nome
-   `pre-discovery-social-<timestamp-UTC>`.
-3. Se snapshots não estiverem disponíveis no plano, criar um branch filho do
-   branch principal no estado atual, sem alterar o endpoint de produção.
-4. Registrar fora do repositório o projeto, branch, snapshot/branch de recuperação
-   e timestamp UTC.
-5. Confirmar que o snapshot/branch permite consulta antes do deploy.
-6. Registrar migrations e contagens do baseline.
+1. Confirme o projeto e branch principal no Neon Console.
+2. Crie snapshot `pre-discovery-social-worker-<timestamp-UTC>` ou branch filho de recuperação.
+3. Valide que a cópia permite consultas.
+4. Registre migrations e contagens do baseline.
+5. Interrompa se o banco, pendências ou contagens divergirem.
 
-Consulta obrigatória antes do deploy:
+Consulta somente leitura:
 
 ```sql
 BEGIN TRANSACTION READ ONLY;
 SELECT current_database(), current_setting('transaction_read_only');
 SELECT migration_name, finished_at, rolled_back_at
-FROM "_prisma_migrations"
-ORDER BY started_at;
+FROM "_prisma_migrations" ORDER BY started_at;
 SELECT
   (SELECT count(*) FROM "User") AS users,
   (SELECT count(*) FROM "Venue") AS venues,
@@ -86,45 +61,41 @@ SELECT
 ROLLBACK;
 ```
 
-Interromper se `current_database()` não for exatamente `neondb`, se houver outra
-migration pendente ou se o snapshot não estiver confirmado.
-
 ## Deploy futuro
 
-1. Colocar operações administrativas de escrita em pausa.
-2. Confirmar as variáveis de produção e `SOCIAL_MEDIA_STORAGE=cloudinary`.
-3. Confirmar `0011`, `0012` e `0013` como as únicas migrations pendentes.
-4. Executar `npx prisma validate` e `npx prisma migrate status`.
-5. Executar uma vez `npx prisma migrate deploy`.
-6. Repetir `npx prisma migrate status` e as contagens do baseline.
-7. Executar os smoke tests abaixo sem iniciar análise Anthropic.
+1. Pause escritas administrativas.
+2. Confirme snapshot e variáveis.
+3. Confirme que apenas `0011`–`0014` estão pendentes.
+4. Execute uma vez `prisma migrate deploy`.
+5. Repita status, validate e contagens.
+6. Faça smoke sem Anthropic.
+7. Mantenha worker e operações sociais desabilitados até aprovação operacional separada.
 
 ## Smoke sem Anthropic
 
-- `/api/health` responde com sucesso e a aplicação inicia.
-- Login Google de um administrador funciona.
-- `/admin`, `/admin/coleta` e `/admin/coleta/social` permanecem protegidos.
-- Home, `/explorar`, `/eventos` e `/estabelecimentos` continuam funcionais.
-- Usuários, venues, events, favoritos, grupos, drafts, fontes e publicados mantêm
-  as contagens do baseline.
-- `DiscoverySettings.publicationMode` é `ALL_AS_DRAFT`, ou o fallback efetivo é
-  confirmado quando a linha global ainda não existir.
-- Toda `AgendaSource` existente tem `allowAutoPublish=false`.
-- Uma importação pode ser criada sem iniciar análise, sem criar drafts e sem
-  publicar eventos; em seguida, o registro de smoke deve ser descartado de forma
-  controlada.
-- O storage configurado é Cloudinary e assets são `authenticated`.
-- Rotas públicas não serializam nem expõem `SocialExtractionRun.result`.
-- Nenhum `EventCandidate` fica com status `AUTO_PUBLISHED` e nenhuma contagem de
-  evento publicado aumenta.
+- `/api/health`, login Google, `/admin` e páginas públicas funcionam.
+- Usuários, venues, events, favoritos, grupos, drafts, fontes e publicados mantêm o baseline.
+- `DiscoverySettings.publicationMode=ALL_AS_DRAFT`.
+- Toda fonte tem `allowAutoPublish=false`.
+- Admin abre `/admin/coleta`, fontes, execuções e social.
+- Importação social pode ser criada sem iniciar análise e depois descartada.
+- Cloudinary usa assets `authenticated`; acesso ocorre via proxy admin.
+- `SocialExtractionRun.result` não aparece em rotas públicas.
+- Nenhum `Event` ou candidato é auto-publicado.
+- Worker discovery/retention passa primeiro em `--dry-run`.
+
+## Worker após homologação
+
+Variáveis recomendadas:
+
+```env
+WORKER_DISCOVERY_CONCURRENCY=2
+WORKER_RETENTION_BATCH_SIZE=100
+SOCIAL_PROVIDER_ARTIFACT_RETENTION_DAYS=90
+```
+
+O worker roda fora da Vercel. Só depois do smoke, altere `WORKER_PRODUCTION_ENABLED=true` no ambiente dedicado do notebook. Ele verifica a identidade do banco, usa advisory locks e recusa política diferente de `ALL_AS_DRAFT`. Anthropic permanece desligado.
 
 ## Rollback
 
-Antes de existirem dados discovery/social em produção, prefira restaurar o
-snapshot/branch confirmado no Neon. Não tente desfazer enums e tabelas por SQL
-manual durante um incidente.
-
-Depois de existirem dados discovery/social, pause escritas, exporte as tabelas
-novas e seus vínculos, registre o timestamp/LSN e escolha entre correção forward
-ou restauração do snapshot. Nunca executar `DROP` automático sem backup e
-aprovação explícita.
+Antes de existir dado discovery/social, prefira restaurar o snapshot/branch validado. Depois de existirem dados, pause escritas, exporte tabelas novas e vínculos e escolha correção forward ou restauração. Nunca execute `DROP` automático sem backup e aprovação explícita.

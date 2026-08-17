@@ -2,8 +2,9 @@
   "name": "a-boa-cwb",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "npm@11.16.0",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "next dev",
@@ -23,9 +24,12 @@
     "social:replay-tangie": "tsx scripts/social-replay.ts",
     "social:replay-persisted": "tsx scripts/social-replay-persisted.ts",
     "social:test-cloudinary-storage": "tsx scripts/cloudinary-social-storage-smoke.ts",
+    "worker": "tsx scripts/worker.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
+    "db:test:status": "tsx scripts/testdb-prisma.ts status",
+    "db:test:deploy": "tsx scripts/testdb-prisma.ts deploy",
     "db:seed": "prisma db seed",
     "postinstall": "prisma generate"
   },

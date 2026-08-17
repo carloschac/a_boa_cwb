@@ -216,6 +216,20 @@ enum CrawlRunStatus {
   CANCELLED
 }
 
+enum WorkerJobType {
+  DISCOVERY
+  RETENTION
+  ALL
+}
+
+enum WorkerRunStatus {
+  RUNNING
+  COMPLETED
+  PARTIAL
+  FAILED
+  SKIPPED
+}
+
 enum DiscoveredUrlStatus {
   DISCOVERED
   FETCHED
@@ -658,6 +672,7 @@ model ImportedEventDraft {
   confidence          Decimal                  @db.Decimal(3, 2)
   rawPayload          Json?
   rawPayloadExpiresAt DateTime?
+  rawPayloadDeletedAt DateTime?
   status              ImportedEventDraftStatus @default(DRAFT)
   deduplicationKey    String?
   duplicateEventId    String?
@@ -690,27 +705,28 @@ model ImportedEventDraft {
 }
 
 model CsvImport {
-  id               String          @id @default(cuid())
-  uploadedById     String
-  agendaSourceId   String?         @unique
-  originalFileName String
-  originalContent  Bytes
-  fileHash         String
-  status           CsvImportStatus @default(UPLOADED)
-  totalRows        Int             @default(0)
-  validRows        Int             @default(0)
-  invalidRows      Int             @default(0)
-  duplicateRows    Int             @default(0)
-  selectedRows     Int             @default(0)
-  draftsCreated    Int             @default(0)
-  generalErrors    Json?
-  uploadedAt       DateTime        @default(now())
-  validatedAt      DateTime?
-  confirmedAt      DateTime?
-  cancelledAt      DateTime?
-  fileExpiresAt    DateTime
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
+  id                       String          @id @default(cuid())
+  uploadedById             String
+  agendaSourceId           String?         @unique
+  originalFileName         String
+  originalContent          Bytes?
+  originalContentDeletedAt DateTime?
+  fileHash                 String
+  status                   CsvImportStatus @default(UPLOADED)
+  totalRows                Int             @default(0)
+  validRows                Int             @default(0)
+  invalidRows              Int             @default(0)
+  duplicateRows            Int             @default(0)
+  selectedRows             Int             @default(0)
+  draftsCreated            Int             @default(0)
+  generalErrors            Json?
+  uploadedAt               DateTime        @default(now())
+  validatedAt              DateTime?
+  confirmedAt              DateTime?
+  cancelledAt              DateTime?
+  fileExpiresAt            DateTime
+  createdAt                DateTime        @default(now())
+  updatedAt                DateTime        @updatedAt
 
   uploadedBy   User           @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
   agendaSource AgendaSource?  @relation(fields: [agendaSourceId], references: [id], onDelete: SetNull)
@@ -726,8 +742,9 @@ model CsvImportRow {
   id                  String             @id @default(cuid())
   csvImportId         String
   rowNumber           Int
-  rawPayload          Json
+  rawPayload          Json?
   rawPayloadExpiresAt DateTime
+  rawPayloadDeletedAt DateTime?
   normalizedPayload   Json?
   status              CsvImportRowStatus
   validationErrors    Json?
@@ -748,7 +765,7 @@ model CsvImportRow {
   @@unique([csvImportId, rowNumber])
   @@index([csvImportId, status, selected])
   @@index([deduplicationKey])
-  @@index([rawPayloadExpiresAt])
+  @@index([rawPayloadExpiresAt, rawPayloadDeletedAt])
 }
 
 model DraftReviewHistory {
@@ -1038,6 +1055,28 @@ model CrawlRun {
   @@index([agendaSourceId, createdAt])
 }
 
+model WorkerRun {
+  id                   String          @id @default(cuid())
+  jobType              WorkerJobType
+  status               WorkerRunStatus @default(RUNNING)
+  dryRun               Boolean         @default(false)
+  startedAt            DateTime        @default(now())
+  finishedAt           DateTime?
+  sourcesEvaluated     Int             @default(0)
+  sourcesExecuted      Int             @default(0)
+  successes            Int             @default(0)
+  failures             Int             @default(0)
+  candidatesDiscovered Int             @default(0)
+  durationMs           Int?
+  errorMessage         String?
+  summary              Json?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  @@index([jobType, createdAt])
+  @@index([status, createdAt])
+}
+
 model DiscoveredUrl {
   id               String                 @id @default(cuid())
   crawlRunId       String
@@ -1294,7 +1333,7 @@ model SocialPostSlide {
   createdAt                DateTime        @default(now())
   updatedAt                DateTime        @updatedAt
 
-  socialPostImport SocialPostImport @relation(fields: [socialPostImportId], references: [id], onDelete: Cascade)
+  socialPostImport SocialPostImport   @relation(fields: [socialPostImportId], references: [id], onDelete: Cascade)
   mediaCandidates  MediaCandidate[]
   mediaAssets      SocialMediaAsset[]
 
@@ -1328,6 +1367,7 @@ model SocialMediaAsset {
   @@unique([provider, assetId])
   @@index([provider, publicId])
   @@index([deletedAt])
+  @@index([createdAt, deletedAt])
 }
 
 model SocialPostEvent {
