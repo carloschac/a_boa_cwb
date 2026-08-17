@@ -12,4 +12,19 @@
 | Teste controlado | Dry-runs discovery e retention no `testdb` | PASS; zero persistência/Anthropic |
 | Documentação | README, status, scheduler, deploy e roadmaps | Atualizado |
 
-Commits e CI remoto são registrados ao final da execução. Nenhum secret é incluído neste documento.
+## Commits e CI
+
+- `ec1a13c` — `feat: add scheduled discovery and retention workers`
+- `73d6422` — `ci: run quality checks against isolated postgres`
+- `baa0660` — `test: allow cold Linux route import latency`
+- GitHub Actions run `31993715012`: `quality` concluído com sucesso em 1m53s.
+
+## Validação final
+
+- Windows limpo: `npm ci`, audit 0/0, Prisma, lint, TypeScript, 281 testes, 8 E2E e build passaram.
+- Linux Node 24.18/npm 11.16: `npm ci`, audit 0/0, migrations 0001–0014 em PostgreSQL efêmero, 281 testes, Prisma e build passaram.
+- `testdb`: migrations 0001–0014 aplicadas.
+- `neondb`: transação `READ ONLY`, migrations 0001–0010 e contagens idênticas ao baseline documentado.
+- Chamadas Anthropic: zero. Publicações: zero.
+
+Nenhum secret é incluído neste documento.
